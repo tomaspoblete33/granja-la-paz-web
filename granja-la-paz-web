@@ -1,0 +1,314 @@
+import React from "react";
+
+export default function GranjaLaPazWebPro() {
+  const whatsappNumber = "5491134255492";
+
+  const shippingByNeighborhood = {
+    "Villa del Parque": 3000,
+    "Villa Santa Rita": 3000,
+    "Villa Devoto": 3000,
+    "La Paternal": 4000,
+    "Monte Castro": 4000,
+    "Agronomía": 4000,
+    "Flores (norte)": 5000,
+    "Villa Mitre": 5000,
+    "Villa General Mitre": 5000,
+  };
+
+  const products = [
+    { id: 64, category: "Promociones", name: "Promo 4: 2 kg milanesa de pollo", price: 32000, priceLabel: "$32.000", image: "/mnt/data/6A077338-DE92-4F32-A072-A853EBF21B8F.jpeg", badge: "OFERTA" },
+    { id: 65, category: "Promociones", name: "Promo 5: 2 kg milanesas de cerdo", price: 26800, priceLabel: "$26.800", image: "/mnt/data/6A077338-DE92-4F32-A072-A853EBF21B8F.jpeg", badge: "OFERTA" },
+
+    { id: 1, category: "Pollo fresco", name: "Suprema sin hueso", price: 18300, priceLabel: "$18.300 kg", image: "/mnt/data/1413AAFC-F54F-414B-B324-C9F05EF247DC.jpeg", badge: "RECOMENDADO" },
+    { id: 2, category: "Pollo fresco", name: "Churrasquito de pata y muslo", price: 18300, priceLabel: "$18.300 kg", image: "/mnt/data/1413AAFC-F54F-414B-B324-C9F05EF247DC.jpeg" },
+    { id: 3, category: "Pollo fresco", name: "Pata y muslo", price: 7700, priceLabel: "$7.700 kg", image: "/mnt/data/1413AAFC-F54F-414B-B324-C9F05EF247DC.jpeg", badge: "MÁS VENDIDO" },
+    { id: 4, category: "Pollo fresco", name: "Alitas adobadas", price: 4000, priceLabel: "$4.000 kg", image: "/mnt/data/1413AAFC-F54F-414B-B324-C9F05EF247DC.jpeg" },
+
+    { id: 5, category: "Milanesas", name: "Pechuga", price: 16500, priceLabel: "$16.500 kg", image: "/mnt/data/DF61A0CB-72D5-494A-A913-0701C0AA5312.jpeg", badge: "RECOMENDADO" },
+    { id: 6, category: "Milanesas", name: "Pata y muslo", price: 16500, priceLabel: "$16.500 kg", image: "/mnt/data/DF61A0CB-72D5-494A-A913-0701C0AA5312.jpeg" },
+    { id: 7, category: "Milanesas", name: "Carne de nalga", price: 22300, priceLabel: "$22.300 kg", image: "/mnt/data/DF61A0CB-72D5-494A-A913-0701C0AA5312.jpeg" },
+    { id: 8, category: "Milanesas", name: "Nalga de cerdo", price: 13900, priceLabel: "$13.900 kg", image: "/mnt/data/DF61A0CB-72D5-494A-A913-0701C0AA5312.jpeg" },
+
+    { id: 9, category: "Papas fritas", name: "Papas bastón McCain", price: 8000, priceLabel: "$8.000 kg · $2.000 1/4 kg", image: "/mnt/data/CBA45F05-FCAD-47C9-B7EC-0852714CD7CE.jpeg" },
+    { id: 10, category: "Papas fritas", name: "Papas noisette McCain", price: 13200, priceLabel: "$13.200 kg · $3.300 1/4 kg", image: "/mnt/data/63A6EC05-2503-43CB-8469-A3AA7CD2680F.jpeg" },
+    { id: 11, category: "Papas fritas", name: "Papas caritas McCain", price: 13200, priceLabel: "$13.200 kg · $3.300 1/4 kg", image: "/mnt/data/956C8B9D-A2A5-44AC-AE7C-6C7949309DD5.jpeg" },
+
+    { id: 12, category: "Croquetas", name: "Jamón y queso", price: 12000, priceLabel: "$12.000 kg · $3.000 1/4 kg", image: "/mnt/data/07206F5E-9F27-4884-AFF9-4717C88479C1.jpeg" },
+    { id: 13, category: "Croquetas", name: "Calabaza y queso", price: 12000, priceLabel: "$12.000 kg · $3.000 1/4 kg", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 14, category: "Croquetas", name: "Espinaca y queso", price: 12000, priceLabel: "$12.000 kg · $3.000 1/4 kg", image: "/mnt/data/4EE48DF5-CDA5-4CD7-8B0C-E294248E8D98.jpeg" },
+    { id: 15, category: "Croquetas", name: "Brócoli y queso", price: 12000, priceLabel: "$12.000 kg · $3.000 1/4 kg", image: "/mnt/data/A8B832BD-4C2E-495D-A960-5DEA25A1B542.jpeg" },
+
+    { id: 16, category: "Medallones", name: "Pollo", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/1896272E-58B7-40FA-AC0E-EDB3BDCB16FB.jpeg" },
+    { id: 17, category: "Medallones", name: "Pollo jamón y queso", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/B48E4BFE-3823-41A7-9CA1-61F69546036C.jpeg" },
+    { id: 18, category: "Medallones", name: "Pollo y espinaca", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/22A23D04-9B6E-4E74-938A-53B57E4380A6.jpeg" },
+    { id: 19, category: "Medallones", name: "Brócoli y queso", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/8ECEBD63-B426-471C-B64A-C4E18ABDA357.jpeg" },
+
+    { id: 20, category: "Nuggets", name: "Pollo Sadía", price: 15200, priceLabel: "$15.200 kg · $3.800 1/4 kg", image: "/mnt/data/F0D61742-CB51-4B02-BC24-F641888B7C85.jpeg" },
+    { id: 21, category: "Nuggets", name: "Pollo estilo McDonalds", price: 15200, priceLabel: "$15.200 kg · $3.800 1/4 kg", image: "/mnt/data/E96139FB-5034-4B3A-8FD2-6E551122506E.jpeg" },
+    { id: 22, category: "Nuggets", name: "Pollo rebozado en avena y cereal", price: 15200, priceLabel: "$15.200 kg · $3.800 1/4 kg", image: "/mnt/data/DF286BCA-CFF0-4940-A50B-498B80CBE000.png" },
+
+    { id: 23, category: "Congelados varios", name: "Pechugas Sadía", price: 17200, priceLabel: "$17.200 kg · $4.300 1/4 kg", image: "/mnt/data/377B091C-567A-4B31-AE3C-222CA49539FE.jpeg" },
+    { id: 24, category: "Congelados varios", name: "Supremitas Sadía", price: 17200, priceLabel: "$17.200 kg · $4.300 1/4 kg", image: "/mnt/data/6AA8DCC9-5E0E-4B63-B08E-009B55C8093E.jpeg" },
+    { id: 25, category: "Congelados varios", name: "Patitas de pollo", price: 11400, priceLabel: "$11.400 kg · $2.850 1/4 kg", image: "/mnt/data/B8843385-77A3-45AF-9453-EC6000F1DF27.jpeg" },
+    { id: 26, category: "Congelados varios", name: "Dinosaurios de pollo", price: 12600, priceLabel: "$12.600 kg · $3.150 1/4 kg", image: "/mnt/data/68B5DED5-4644-4A67-8C4A-75DDCEB97F9A.jpeg" },
+    { id: 27, category: "Congelados varios", name: "Crujientes de pollo KFC", price: 15200, priceLabel: "$15.200 kg · $3.800 1/4 kg", image: "/mnt/data/2FA82506-9E65-474A-96F4-D325BA2364C1.jpeg" },
+    { id: 28, category: "Congelados varios", name: "Bastones de mozzarella", price: 18000, priceLabel: "$18.000 kg · $4.500 1/4 kg", image: "/mnt/data/80F3616E-5821-43D3-A25C-FBE2DB0CB227.jpeg" },
+    { id: 29, category: "Congelados varios", name: "Crispy McDonalds", price: 15000, priceLabel: "$15.000 kg · $3.750 1/4 kg", image: "/mnt/data/61666479-4C47-4C9D-AE28-84340BA0E347.jpeg" },
+    { id: 30, category: "Congelados varios", name: "Filet de merluza a las finas hierbas", price: 19800, priceLabel: "$19.800 kg", image: "/mnt/data/9C034227-1F33-4B64-80F2-7722F770C186.jpeg" },
+    { id: 31, category: "Congelados varios", name: "Bastones de pollo a las finas hierbas", price: 14200, priceLabel: "$14.200 kg · $3.550 1/4 kg", image: "/mnt/data/9C8023BF-B0C6-47C5-874F-AF6EED31BEA7.jpeg" },
+    { id: 32, category: "Congelados varios", name: "Aros de cebolla McCain", price: 23000, priceLabel: "$23.000 kg", image: "/mnt/data/ED5D7642-CF33-4B24-9C06-D960BD0EF1B4.jpeg" },
+    { id: 33, category: "Congelados varios", name: "Chipa Ártico", price: 16600, priceLabel: "$16.600 kg · $4.150 1/4 kg", image: "/mnt/data/A5649F9B-6729-41F8-BD23-867293B66D9B.jpeg" },
+    { id: 34, category: "Congelados varios", name: "Bombas de papa y jamón y queso", price: 12000, priceLabel: "$12.000 kg · $3.000 1/4 kg", image: "/mnt/data/9DAFCD85-EA35-4E13-9B9E-C4F0739EE3DB.jpeg" },
+    { id: 35, category: "Congelados varios", name: "Tequeños (12 unidades)", price: 8200, priceLabel: "$8.200 paquete x12", image: "/mnt/data/47CF4342-24C8-4C07-BF42-F457179A30EE.jpeg" },
+
+    { id: 36, category: "Hamburguesas de pollo", name: "Pollo", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/156D8270-0535-4DF0-9681-9A6F28B0520A.jpeg" },
+    { id: 37, category: "Hamburguesas de pollo", name: "Pollo jamón y queso", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/11CB9307-465B-4604-B03B-290935BE8D5D.jpeg" },
+    { id: 38, category: "Hamburguesas de pollo", name: "Pollo primavera", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/6ACAF427-BD1D-457A-B907-E554CB181D99.jpeg" },
+    { id: 39, category: "Hamburguesas de pollo", name: "Pollo criolla", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/94770D58-F4D2-4512-9255-73AD2C0EEBDC.jpeg" },
+    { id: 40, category: "Hamburguesas de pollo", name: "Pollo espinaca", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/5FAFFCA2-5143-43B5-BC0C-91808680352A.jpeg" },
+    { id: 41, category: "Hamburguesas de pollo", name: "Pollo caprese", price: 12400, priceLabel: "$12.400 kg · $6.200 1/2 kg", image: "/mnt/data/A83579C4-F178-4A44-A6B5-BED7F2EA185E.jpeg" },
+
+    { id: 42, category: "Hamburguesas veganas", name: "Batata mostaza y miel", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 43, category: "Hamburguesas veganas", name: "Papa y romero", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 44, category: "Hamburguesas veganas", name: "Quinoa y cebolla caramelizada", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 45, category: "Hamburguesas veganas", name: "Lentejas y champignon", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 46, category: "Hamburguesas veganas", name: "Brócoli y poroto mung", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 47, category: "Hamburguesas veganas", name: "Zanahoria y garbanzos", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 48, category: "Hamburguesas veganas", name: "Zapallo al curry", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 49, category: "Hamburguesas veganas", name: "Berenjenas", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+    { id: 50, category: "Hamburguesas veganas", name: "Remolacha", price: 1700, priceLabel: "5 x $8.000 · $1.700 c/u", image: "/mnt/data/A736CDAA-7C6C-435B-9849-5EAB5994EC16.jpeg" },
+
+    { id: 51, category: "Milanesas de soja rellenas", name: "Queso", price: 7800, priceLabel: "$7.800 paquete x4", image: "/mnt/data/9F09CBDE-0DC7-469A-87A1-5584974ABCEC.jpeg" },
+    { id: 52, category: "Milanesas de soja rellenas", name: "Cebolla, queso y tomate", price: 7800, priceLabel: "$7.800 paquete x4", image: "/mnt/data/A540F159-B53A-463D-B11A-D8B7BB384883.jpeg" },
+    { id: 53, category: "Milanesas de soja rellenas", name: "Queso con orégano", price: 7800, priceLabel: "$7.800 paquete x4", image: "/mnt/data/7313C4B7-43DC-4455-BF93-F7A1E2AABAC6.jpeg" },
+    { id: 54, category: "Milanesas de soja rellenas", name: "Verdura con queso", price: 7800, priceLabel: "$7.800 paquete x4", image: "/mnt/data/F08C2217-A55D-47E0-91D9-D448FC0556AC.jpeg" },
+    { id: 55, category: "Milanesas de soja rellenas", name: "Calabaza con queso", price: 7800, priceLabel: "$7.800 paquete x4", image: "/mnt/data/0968614E-C33A-4725-AC3D-36BB5D181EE1.jpeg" },
+    { id: 56, category: "Milanesas de soja rellenas", name: "Aceituna, queso y aceite de oliva", price: 7800, priceLabel: "$7.800 paquete x4", image: "/mnt/data/11268FBB-2F5C-40BD-81D1-E784D4BB1449.jpeg" },
+    { id: 57, category: "Milanesas de soja rellenas", name: "Queso azul", price: 7800, priceLabel: "$7.800 paquete x4", image: "/mnt/data/433A53ED-93EA-4D01-AEA4-C8B1341C63A5.jpeg" },
+    { id: 58, category: "Milanesas de soja rellenas", name: "Simples sin relleno", price: 4300, priceLabel: "$4.300 paquete x4", image: "/mnt/data/C5337378-9BEF-4397-8A0A-9F2ABAEA3E1B.jpeg" },
+
+    { id: 59, category: "Especiales", name: "Matambre de pollo", price: 12900, priceLabel: "$12.900", image: "/mnt/data/1763B39C-AC2F-44AC-A24A-82AB8C90E47C.jpeg" },
+  ];
+
+  const categories = ["Todos", "Promociones", "Milanesas", "Pollo fresco", "Papas fritas", "Nuggets", "Croquetas", "Congelados varios", "Medallones", "Hamburguesas de pollo", "Hamburguesas veganas", "Milanesas de soja rellenas", "Especiales"];
+
+  const filteredProducts = products.filter((product) => {
+    const categoryMatch = selectedCategory === "Todos" || product.category === selectedCategory;
+    const searchMatch = `${product.name} ${product.category}`.toLowerCase().includes(search.toLowerCase());
+    return categoryMatch && searchMatch;
+  });
+
+  const addToCart = (product) => {
+    setCart((prev) => {
+      const existing = prev.find((item) => item.id === product.id);
+      if (existing) {
+        return prev.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item);
+      }
+      return [...prev, { ...product, quantity: 1 }];
+    });
+  };
+
+  const changeQuantity = (id, delta) => {
+    setCart((prev) => prev.map((item) => item.id === id ? { ...item, quantity: item.quantity + delta } : item).filter((item) => item.quantity > 0));
+  };
+
+  const removeFromCart = (id) => {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const shippingCost = subtotal >= 60000 ? 0 : neighborhood ? shippingByNeighborhood[neighborhood] || 0 : 0;
+  const total = subtotal + shippingCost;
+
+  const whatsappText = encodeURIComponent(
+    `PEDIDO WEB - GRANJA LA PAZ\n\n` +
+      `Nombre: [completar]\n` +
+      `Teléfono: [completar]\n` +
+      `Dirección: [completar]\n` +
+      `Barrio: ${neighborhood || "[seleccionar]"}\n\n` +
+      `Pedido:\n` +
+      (cart.length ? cart.map((item) => `- ${item.name} x${item.quantity} — $${(item.price * item.quantity).toLocaleString("es-AR")}`).join("\n") : "- Sin productos cargados") +
+      `\n\nSubtotal: $${subtotal.toLocaleString("es-AR")}\n` +
+      `Envío: ${shippingCost === 0 ? (subtotal >= 60000 && subtotal > 0 ? "Gratis" : "$0") : `$${shippingCost.toLocaleString("es-AR")}`}\n` +
+      `Total: $${total.toLocaleString("es-AR")}\n\n` +
+      `Forma de pago: ${paymentMethod}\n` +
+      `Tipo de entrega: Envío con Uber Moto\n` +
+      `Observaciones: [completar]`
+  );
+
+  return (
+    <div className="min-h-screen bg-orange-50 text-stone-800">
+      <header className="sticky top-0 z-20 border-b border-orange-200 bg-orange-50/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-orange-500 bg-orange-100 shadow-sm">
+              <span className="text-xs font-bold text-orange-600">🐔</span>
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight">Granja La Paz</h1>
+              <p className="text-sm text-stone-600">Pedidos online con envío en moto desde el local · Av. Nazca 2721, Villa del Parque</p>
+            </div>
+          </div>
+          <a href={`https://wa.me/${whatsappNumber}`} className="rounded-2xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:scale-[1.02]">
+            Hacer pedido
+          </a>
+        </div>
+      </header>
+
+      <section className="border-b border-orange-100 bg-gradient-to-br from-orange-100 via-amber-50 to-orange-50">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2 md:items-center">
+          <div>
+            <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-orange-700 shadow-sm">Delivery desde el local</span>
+            <h2 className="mt-4 text-4xl font-extrabold leading-tight md:text-5xl">Hacé tu pedido online y recibilo en tu casa</h2>
+            <p className="mt-4 max-w-xl text-base text-stone-600 md:text-lg">Comprá pollo fresco, milanesas, congelados y promociones desde una web simple, rápida y pensada para celular. Hacés el pedido, elegís pago digital y lo despachás en moto desde el local.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#catalogo" className="rounded-2xl bg-orange-500 px-5 py-3 font-semibold text-white shadow-sm">Ver productos</a>
+              <a href={`https://wa.me/${whatsappNumber}`} className="rounded-2xl border border-orange-300 bg-white px-5 py-3 font-semibold text-orange-700 shadow-sm">Pedir por WhatsApp</a>
+            </div>
+            <a href={`https://wa.me/${whatsappNumber}`} className="mt-6 block w-full max-w-xl rounded-[28px] bg-stone-900 px-6 py-5 text-center text-lg font-extrabold text-white shadow-xl transition hover:scale-[1.01]">
+              HACER PEDIDO AHORA
+              <span className="mt-1 block text-sm font-medium text-orange-200">Rápido, simple y directo por WhatsApp</span>
+            </a>
+            <div className="mt-6 grid gap-3 sm:grid-cols-4">
+              <div className="rounded-2xl bg-white p-4 shadow-sm"><p className="text-xs uppercase text-stone-500">Horario</p><p className="mt-1 font-semibold">Lun a Vie 09:30–13:30 / 17:00–20:30</p></div>
+              <div className="rounded-2xl bg-white p-4 shadow-sm"><p className="text-xs uppercase text-stone-500">Entrega</p><p className="mt-1 font-semibold">Envío en moto o retiro</p></div>
+              <div className="rounded-2xl bg-white p-4 shadow-sm"><p className="text-xs uppercase text-stone-500">Pago</p><p className="mt-1 font-semibold">Transferencia / MP</p></div>
+              <div className="rounded-2xl bg-white p-4 shadow-sm"><p className="text-xs uppercase text-stone-500">Mínimo</p><p className="mt-1 font-semibold">$20.000 para envío</p></div>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-orange-200 bg-white p-5 shadow-xl">
+            <img src="/mnt/data/6A077338-DE92-4F32-A072-A853EBF21B8F.jpeg" alt="Local Granja La Paz" className="h-80 w-full rounded-2xl object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-10">
+        <div className="rounded-3xl border border-orange-200 bg-orange-500 p-6 text-white shadow-xl">
+          <p className="text-sm font-semibold uppercase tracking-wide text-orange-100">Promos del día</p>
+          <h3 className="mt-1 text-3xl font-extrabold">Aprovechá las mejores promos de Granja La Paz</h3>
+          <p className="mt-2 max-w-2xl text-orange-100">Las promos aparecen primero para que puedas comprar rápido desde el celular.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {[64, 65].map((promoId) => {
+              const promo = products.find((p) => p.id === promoId);
+              return (
+                <div key={promo.id} className="rounded-3xl bg-white p-5 text-stone-800 shadow-sm">
+                  <p className="text-sm font-semibold text-orange-600">{promo.id === 64 ? "PROMO 4" : "PROMO 5"}</p>
+                  <h4 className="mt-2 text-lg font-bold">{promo.name.replace(/^Promo \d+: /, "")}</h4>
+                  <p className="mt-3 text-xl font-extrabold text-orange-600">{promo.priceLabel}</p>
+                  <button onClick={() => addToCart(promo)} className="mt-4 w-full rounded-2xl bg-orange-500 px-4 py-3 font-bold text-white shadow-sm">Agregar promo</button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="catalogo" className="mx-auto max-w-6xl px-4 py-12">
+        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 className="text-3xl font-bold">Catálogo completo</h3>
+            <p className="mt-1 text-stone-600">Todos los productos visibles, organizados por categoría y con fotos reales.</p>
+          </div>
+          <div className="flex flex-col gap-3 md:items-end">
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar productos" className="w-full rounded-2xl border border-orange-200 bg-white px-4 py-3 outline-none md:w-80" />
+            <div className="flex flex-wrap gap-2">
+              {categories.map((category) => (
+                <button key={category} onClick={() => setSelectedCategory(category)} className={`rounded-full px-4 py-2 text-sm font-medium shadow-sm ${selectedCategory === category ? "bg-orange-500 text-white" : "bg-white text-stone-700 border border-orange-200"}`}>
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {filteredProducts.map((product) => (
+              <div key={product.id} className="rounded-3xl border border-orange-100 bg-white p-5 shadow-sm">
+                <img src={product.image} alt={product.name} className="mb-4 h-40 w-full object-cover rounded-2xl" />
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700">{product.category}</span>
+                  {product.badge && <span className="rounded-full bg-stone-900 px-3 py-1 text-xs font-bold text-white">{product.badge}</span>}
+                </div>
+                <h4 className="mt-3 text-xl font-bold">{product.name}</h4>
+                <p className="mt-2 text-lg font-semibold text-orange-600">{product.priceLabel}</p>
+                <button onClick={() => addToCart(product)} className="mt-4 w-full rounded-2xl bg-orange-500 px-5 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-sm transition hover:scale-[1.02]">Agregar al pedido</button>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-3xl border border-orange-100 bg-orange-50 p-6 shadow-sm h-fit sticky top-24">
+            <h3 className="text-2xl font-bold">Tu carrito</h3>
+            <div className="mt-4 space-y-3">
+              {cart.length === 0 ? (
+                <div className="rounded-2xl bg-white p-4 shadow-sm text-sm text-stone-500">Todavía no agregaste productos al carrito.</div>
+              ) : (
+                cart.map((item) => (
+                  <div key={item.id} className="rounded-2xl bg-white p-4 shadow-sm">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="font-semibold">{item.name}</p>
+                        <p className="text-sm text-stone-500">{item.priceLabel}</p>
+                        <div className="mt-2 flex items-center gap-2">
+                          <button onClick={() => changeQuantity(item.id, -1)} className="rounded-full border border-orange-200 px-3 py-1 text-sm font-bold text-orange-600">-</button>
+                          <span className="text-sm font-semibold">{item.quantity}</span>
+                          <button onClick={() => changeQuantity(item.id, 1)} className="rounded-full border border-orange-200 px-3 py-1 text-sm font-bold text-orange-600">+</button>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-semibold">${(item.price * item.quantity).toLocaleString("es-AR")}</p>
+                        <button onClick={() => removeFromCart(item.id)} className="mt-2 text-xs font-semibold text-red-500">Quitar</button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="mt-6 rounded-2xl bg-white p-4 shadow-sm">
+              <p className="text-sm font-semibold text-stone-900">Calculador de envío por barrio</p>
+              <div className="mt-3 grid gap-3">
+                <select value={neighborhood} onChange={(e) => setNeighborhood(e.target.value)} className="rounded-2xl border border-orange-200 px-4 py-3 text-sm outline-none">
+                  <option value="">Seleccionar barrio</option>
+                  {Object.keys(shippingByNeighborhood).map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+                <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} className="rounded-2xl border border-orange-200 px-4 py-3 text-sm outline-none">
+                  <option>Transferencia</option>
+                  <option>Mercado Pago</option>
+                </select>
+                <div className="space-y-2 text-sm text-stone-600">
+                  <div className="flex justify-between"><span>Compra mínima</span><span>$20.000</span></div>
+                  <div className="flex justify-between"><span>Envío calculado</span><span>{shippingCost === 0 ? (subtotal >= 60000 && subtotal > 0 ? "Gratis" : neighborhood ? "$0" : "Seleccionar barrio") : `$${shippingCost.toLocaleString("es-AR")}`}</span></div>
+                  <div className="flex justify-between"><span>Gratis desde</span><span>$60.000</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-3 border-t border-orange-200 pt-4 text-sm">
+              <div className="flex justify-between"><span>Subtotal</span><span>${subtotal.toLocaleString("es-AR")}</span></div>
+              <div className="flex justify-between"><span>Envío</span><span>{shippingCost === 0 ? (subtotal >= 60000 && subtotal > 0 ? "Gratis" : "$0") : `$${shippingCost.toLocaleString("es-AR")}`}</span></div>
+              <div className="flex justify-between text-base font-bold"><span>Total</span><span>${total.toLocaleString("es-AR")}</span></div>
+            </div>
+
+            <a href={`https://wa.me/${whatsappNumber}?text=${whatsappText}`} className="mt-6 block w-full rounded-[26px] bg-stone-900 px-4 py-4 text-center font-extrabold text-white shadow-lg">ENVIAR PEDIDO POR WHATSAPP</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <div className="rounded-3xl border border-orange-100 bg-white p-8 shadow-sm mb-10">
+          <h3 className="text-3xl font-bold">Zona de reparto</h3>
+          <p className="mt-2 text-stone-600">Realizamos envíos con Uber Moto desde Av. Nazca 2721 (Villa del Parque). Compra mínima $20.000 y envío gratis desde $60.000.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <div className="rounded-2xl bg-orange-50 p-5 border border-orange-100"><p className="text-sm font-semibold text-orange-600">Zona 1</p><ul className="mt-2 text-sm text-stone-700 space-y-1"><li>• Villa del Parque — $3.000</li><li>• Villa Santa Rita — $3.000</li><li>• Villa Devoto — $3.000</li></ul></div>
+            <div className="rounded-2xl bg-orange-50 p-5 border border-orange-100"><p className="text-sm font-semibold text-orange-600">Zona 2</p><ul className="mt-2 text-sm text-stone-700 space-y-1"><li>• La Paternal — $4.000</li><li>• Monte Castro — $4.000</li><li>• Agronomía — $4.000</li></ul></div>
+            <div className="rounded-2xl bg-orange-50 p-5 border border-orange-100"><p className="text-sm font-semibold text-orange-600">Zona 3</p><ul className="mt-2 text-sm text-stone-700 space-y-1"><li>• Flores (norte) — $5.000</li><li>• Villa Mitre — $5.000</li><li>• Villa General Mitre — $5.000</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <a href={`https://wa.me/${whatsappNumber}`} className="fixed bottom-6 right-6 rounded-full bg-green-500 px-5 py-4 text-white font-bold shadow-2xl">WhatsApp</a>
+    </div>
+  );
+}
+
